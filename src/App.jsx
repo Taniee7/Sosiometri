@@ -1994,16 +1994,23 @@ export default function App() {
       <header className="bg-white border-b border-sky-100 sticky top-0 z-20 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center">
-              <Network className="w-5 h-5" />
+              <img
+                src="/logo-konselor.jpg"
+                alt="Logo Konselor"
+                className="h-9 w-9 object-contain rounded-md"
+              />
+              <img
+                src="/logo-unja.jpg"
+                alt="Logo Universitas Jambi"
+                className="h-9 w-9 object-contain rounded-md"
+              />
+              <div>
+                <span className="font-bold text-base sm:text-lg text-slate-900">SOSIOMETRI BK</span>
+                <p className="text-[11px] text-sky-700 font-medium hidden sm:block">
+                  Panel Guru Bimbingan &amp; Konseling
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="font-bold text-base sm:text-lg text-slate-900">SOSIOMETRI BK</span>
-              <p className="text-[11px] text-sky-700 font-medium hidden sm:block">
-                Panel Guru Bimbingan &amp; Konseling
-              </p>
-            </div>
-          </div>
 
           <div className="flex items-center gap-2">
             <span className="hidden md:inline-block text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
