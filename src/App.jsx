@@ -1995,13 +1995,13 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
               <img
-                src="/logo-konselor.jpg.jpeg"
-                alt="Logo Konselor"
+                src="/logo-unja.jpg.png"
+                alt="Logo Universitas Jambi"
                 className="h-9 w-9 object-contain rounded-md"
               />
               <img
-                src="/logo-unja.jpg.png"
-                alt="Logo Universitas Jambi"
+                src="/logo-konselor.jpg.jpeg"
+                alt="Logo Konselor"
                 className="h-9 w-9 object-contain rounded-md"
               />
               <div>
