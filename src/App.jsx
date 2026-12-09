@@ -2000,7 +2000,7 @@ export default function App() {
                 className="h-9 w-9 object-contain rounded-md"
               />
               <img
-                src="/logo-unja.jpg.jpeg"
+                src="/logo-unja.jpg.png"
                 alt="Logo Universitas Jambi"
                 className="h-9 w-9 object-contain rounded-md"
               />
