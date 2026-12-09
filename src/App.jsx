@@ -861,6 +861,20 @@ export default function App() {
       showToast('error', 'Gagal menambah kelas.');
     }
   };
+  const handleDeleteClass = async (classId, className) => {
+    const confirmed = window.confirm(
+      `Hapus kelas "${className}"? Pastikan data siswa/angket di kelas ini sudah dicek terlebih dahulu.`
+    );
+    if (!confirmed) return;
+
+    try {
+      await deleteDoc(doc(db, 'classes', classId));
+      showToast('success', `Kelas "${className}" berhasil dihapus.`);
+    } catch (err) {
+      console.error(err);
+      showToast('error', 'Gagal menghapus kelas.');
+    }
+  };
 
   const handleSaveStudent = async (e) => {
     e.preventDefault();
@@ -2259,13 +2273,23 @@ export default function App() {
                   <p className="text-xs font-semibold text-slate-500">Daftar Kelas Terdaftar:</p>
                   <div className="flex flex-wrap gap-2">
                     {classes.map((c) => (
-                      <span
-                        key={c.id}
-                        className="text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200"
-                      >
-                        {c.name} ({students.filter((s) => s.classId === c.id).length})
-                      </span>
-                    ))}
+                  <span
+                    key={c.id}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200"
+                  >
+                    <span>
+                      {c.name} ({students.filter((s) => s.classId === c.id).length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteClass(c.id, c.name)}
+                      title={`Hapus kelas ${c.name}`}
+                      className="text-sky-600 hover:text-red-600 font-bold leading-none cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
                     {classes.length === 0 && (
                       <span className="text-xs text-slate-400">Belum ada kelas.</span>
                     )}
